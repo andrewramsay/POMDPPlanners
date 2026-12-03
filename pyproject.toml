@@ -116,6 +116,33 @@ include = ["POMDPPlanners*"]
 # its traces; the results site finds them by this suffix.
 "*" = ["*.scene.js"]
 
+#
+# tree-viewer additions
+#
+
+[dependency-groups]
+# add an optional dependency group for the viewer
+viewer = ["tree-viewer"]
+
+[tool.uv]
+# required to make dependency resolution work with uv configured to ignore prereleases by default
+prerelease-package = { opentelemetry-semantic-conventions = "allow" }
+
+[tool.uv.sources]
+# install tree-viewer from a pinned commit
+tree-viewer = { git = "https://github.com/idi-gla/mcts-tree-viewer", rev = "de1189e76578ca9412f21801f78d4d808c1bcf59" }
+# use the CPU wheel for torch to avoid several GB of CUDA libs being pulled in
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+# 
+# end tree-viewer additions
+#
+
 # ---------------------------------------------------------------------------
 # Tool configuration
 # ---------------------------------------------------------------------------
